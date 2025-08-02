@@ -1,0 +1,578 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block conteudo %}
+<link rel="stylesheet" href="{% static 'css\nav.css' %}">
+
+
+<style>
+    
+    .borda{
+        width: 90%;
+        margin: auto;
+        
+     
+
+    }
+     .img_cidade {
+        margin-top: 20px;
+        width: 120%; /* Mantenha 100% para responsividade */
+        max-width: 800px; /* Aumente a largura máxima para 800px */
+        height: auto; /* Mantenha a proporção da imagem */
+        object-fit: cover; /* Isso ajuda a manter a proporção da imagem */
+        margin: auto;
+        
+
+
+    }
+    .div_elem_city {
+      
+        width: 80%;
+        height: 500px;
+        margin: auto;
+        margin-top: 20px;
+    
+        flex-wrap: wrap; /* Permite que os elementos se movam para a próxima linha em telas menores */
+        padding: 20px; /* Adiciona preenchimento ao container */
+        border-radius: 8px; /* Bordas arredondadas */
+
+    }
+    .elem_info {
+      
+        font-size: 40px; /* Ajuste o tamanho da fonte */
+        display: flex;
+        flex-direction: column;
+        gap: 20px; /* Reduzido para um espaçamento mais sutil */
+  
+        margin-left: 150px; /* Espaço entre a imagem e as informações */
+        flex: 1; /* Permite que este div ocupe o espaço restante */
+    }
+    .btn {
+        margin: 10px; /* Espaçamento entre os botões */
+        
+    }
+    .apresetacao_cidade{
+        
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        font-weight: bold ;
+        text-align: center;
+        font-size: 40px;
+      
+      }
+      .btn_voltar{
+        
+        background-color: rgba(0, 0, 0, 0.346); 
+        padding: 10px 10px; 
+        color: black; 
+        font-size: 25px;
+        border-radius: 20px;
+              }
+</style>
+<div style="margin: auto; width: 80%; display: flex; align-items: center; justify-content: space-between; margin-top: 50px;">
+    <h1 class="apresetacao_cidade">Bem Vindo a<strong style="font-family: 'Yellowtail', cursive; font-size: 70px; color: #01992f; "> {{ city.nome }}</strong></h1>
+
+    <a href="{% url 'index' %}" class="btn_voltar" ><i class="bi bi-arrow-return-left" ></i> Voltar</a>
+
+</div>
+
+
+
+<div class="borda">
+
+
+<div class="div_elem_city">
+
+    <div>
+        {% if city.imagens.all %}
+        <div class="galeria" style="display: flex; gap: 5px;">
+        <!-- Imagem grande à esquerda -->
+        <div class="imagem-grande" style="flex: 2; ">
+            <img src="{{ city.imagens.all.0.imagem.url }}" alt="Imagem grande" style="width: 100%; height: 400px; object-fit: cover; border-radius: 10px 0 0 10px ;">
+        </div>
+
+        <!-- Duas imagens empilhadas à direita -->
+        <div class="imagens-pequenas" style="flex: 1; display: flex; flex-direction: column; gap: 5px;">
+            {% if city.imagens.all|length > 1 %}
+                <img src="{{ city.imagens.all.1.imagem.url }}" alt="Imagem pequena 1" style="width: 100%; height: 195px; object-fit: cover;">
+            {% endif %}
+            {% if city.imagens.all|length > 1 %}
+            
+                <img src="{{ city.imagens.all.2.imagem.url }}" alt="Imagem pequena 2" style="position:relative; filter: brightness(0.6); width: 100%; height: 195px; object-fit: cover;">
+
+                <a href="" style="z-index: 100; margin-top: -110px; display: flex; justify-content: center; font-size: 20px; color: #fff; ">Ver mais..</a>
+ 
+            {% endif %}
+        </div>
+    </div>
+            
+        {% else %}
+            <p class="text-center">
+                <img src="{% static 'img/sem_imagem.jpg' %}" class="img_cidade">
+            </p>
+        {% endif %}
+    </div>
+    <div class="elem_info">
+        
+        <!-- <p><strong>Estado:</strong> {{ city.estado }}</p>
+        <p><strong>País:</strong> {{ city.pais }}</p>
+        <p><strong>População:</strong> {{ city.populacao }}</p>
+        <p><strong>Área:</strong> {{ city.area }}</p> -->
+    </div>
+</div>
+
+
+
+<!-- =======================================  PARTE DOS ATRATIVOS ============================================================-->
+
+<style>
+      .campos {
+        
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 50px;
+        padding: 20px;
+      }
+
+      .campo {
+        
+        position:static;
+        width: 160px;
+        height: 70px;
+        border: 2px solid #020502;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: white;
+        color: #000000;
+        font-weight: bold;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        cursor: pointer;
+      }
+      .titulo_escolha{
+        
+        font-family: 'Yantramanav', sans-serif;
+        text-align: center;
+        font-size: 40px;
+      
+      }
+      .campo:hover {
+        
+        background-color: #01992f;
+        color: rgb(0, 0, 0);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      }
+      .conteudo { 
+        
+        width: 80%;
+        max-width: 1200px;
+        margin: 0 auto;
+       
+        
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        padding: 20px;
+        box-sizing: border-box;
+      }
+    .itens{
+      
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .card {
+      
+      width: 300px;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+     
+    }
+
+    .card:hover {
+      
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .card img {
+      
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .card-titulo {
+      
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin: 15px 15px 5px;
+      color: #2c3e50;
+    }
+
+    .card p {
+      
+      margin: 5px 15px 10px;
+      font-size: 0.95rem;
+      color: #444;
+    }
+
+    .text-center {
+      
+      text-align: center;
+    }
+
+    .img_pontos {
+      
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      justify-content: space-between;
+    }
+</style>
+
+<h1 class="titulo_escolha">Explore a cidade</h1>
+
+<div class="campos">
+
+    <div class="campo" onclick="mostrarConteudo('cachoeira')">Cachoeira</div>
+    <div class="campo" onclick="mostrarConteudo('trilhas')">Trilhas</div>
+    <div class="campo" onclick="mostrarConteudo('cultura')">Cultura</div>
+    <div class="campo" onclick="mostrarConteudo('historia')">História</div>
+    <div class="campo" onclick="mostrarConteudo('gastronomia')">Gastronomia</div>
+    <div class="campo" onclick="mostrarConteudo('Hoteis')">Hoteis</div>
+   
+ 
+</div>
+<!-- Cachoeiras -->
+<div id="cachoeira" class="conteudo"  style=" display: block;"  >
+  <div class="itens"  >
+  {% for item in cachoeira %}
+    <div class="card" >
+      <div>
+          {% if item.imagens.all %}
+                <p class="text-center">
+                    <img src="{{ item.imagens.first.imagem.url }}" class="img_pontos">
+                </p>
+            {% else %}
+                <p class="text-center">
+                    <img src="{% static 'img/sem_imagem.jpg' %}" class="img_pontos">
+                </p>
+            {% endif %}
+        </div>
+        <h5 class="card-titulo">{{ item.nome }}</h5>
+        <p><strong>Endereço:</strong> {{ item.endereco }}</p>
+        <p><strong>Horário de funcionamento:</strong> {{ item.horario_funcionamento }}</p>
+        <p><strong>Entrada gratuita:</strong> {{ item.entrada_gratuita }}</p>
+    </div>
+  {% empty %}
+    <p>Nenhuma cachoeira cadastrada.</p>
+  {% endfor %}
+  </div>
+</div>
+
+
+<div id="trilhas" class="conteudo" style="display:none;">
+   <div class="itens">
+  {% for item in trilhas %}
+    <div class="card">
+      <div>
+          {% if item.imagens.all %}
+                <p class="text-center">
+                    <img src="{{ item.imagens.first.imagem.url }}" class="img_pontos">
+                </p>
+            {% else %}
+                <p class="text-center">
+                    <img src="{% static 'img/sem_imagem.jpg' %}" class="img_pontos">
+                </p>
+            {% endif %}
+        </div>
+        <h5 class="card-titulo">{{ item.nome }}</h5>
+        <p><strong>Endereço:</strong> {{ item.endereco }}</p>
+        <p><strong>horario_funcionamento:</strong> {{ item.horario_funcionamento }}</p>
+        <p><strong>entrada_gratuita:</strong> {{ item.entrada_gratuita }}</p>
+    </div>
+  {% empty %}
+    <p>Nenhuma trilha cadastrada.</p>
+  {% endfor %}
+  </div>
+</div>
+
+<!-- Cultura -->
+<div id="cultura" class="conteudo" style="display:none;">
+   <div class="itens">
+  {% for item in cultura %}
+    <div class="card">
+      <div>
+          {% if item.imagens.all %}
+                <p class="text-center">
+                    <img src="{{ item.imagens.first.imagem.url }}" class="img_pontos">
+                </p>
+            {% else %}
+                <p class="text-center">
+                    <img src="{% static 'img/sem_imagem.jpg' %}" class="img_pontos">
+                </p>
+            {% endif %}
+        </div>
+        <h5 class="card-titulo">{{ item.nome }}</h5>
+        <p><strong>Endereço:</strong> {{ item.endereco }}</p>
+        <p><strong>horario_funcionamento:</strong> {{ item.horario_funcionamento }}</p>
+        <p><strong>entrada_gratuita:</strong> {{ item.entrada_gratuita }}</p>
+    </div>
+  {% empty %}
+    <p>Nenhuma trilha cadastrada.</p>
+  {% endfor %}
+  </div>
+</div>
+
+<div id="Hoteis" class="conteudo" style="display:none;">
+   <div class="itens">
+  {% for item in hoteis %}
+    <div class="card">
+      <div>
+          {% if item.imagens.all %}
+                <p class="text-center">
+                    <img src="{{ item.imagens.first.imagem.url }}" class="img_pontos">
+                </p>
+            {% else %}
+                <p class="text-center">
+                    <img src="{% static 'img/sem_imagem.jpg' %}" class="img_pontos">
+                </p>
+            {% endif %}
+        </div>
+        <h5 class="card-titulo">{{ item.nome }}</h5>
+        <p><strong>Endereço:</strong> {{ item.endereco }}</p>
+        <p><strong>horario_funcionamento:</strong> {{ item.horario_funcionamento }}</p>
+        <p><strong>entrada_gratuita:</strong> {{ item.entrada_gratuita }}</p>
+    </div>
+  {% empty %}
+    <p>Nenhum hotel cadastrado.</p>
+  {% endfor %}
+  </div>
+</div>
+
+<style>
+    .p_text{
+      
+        width: 90%;
+        margin-left: 30px;
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-bottom: 1em;
+        text-align: justify;
+    }
+</style>
+<!-- História -->
+<div id="historia" class="conteudo" style="display:none;">
+   <div class="itens">
+    
+    <div>
+        {{city.descricao|safe }}
+    </div>
+  </div>
+</div>
+
+<!-- Gastronomia -->
+<div id="gastronomia" class="conteudo" style="display:none;">
+   <div class="itens">
+  {% for item in gastronomia %}
+    <div class="card">
+      <div>
+          {% if item.imagens.all %}
+                <p class="text-center">
+                    <img src="{{ item.imagens.first.imagem.url }}" class="img_pontos">
+                </p>
+            {% else %}
+                <p class="text-center">
+                    <img src="{% static 'img/sem_imagem.jpg' %}" class="img_pontos">
+                </p>
+            {% endif %}
+        </div>
+        <h5 class="card-titulo">{{ item.nome }}</h5>
+        <p><strong>Endereço:</strong> {{ item.endereco }}</p>
+        <p><strong>horario_funcionamento:</strong> {{ item.horario_funcionamento }}</p>
+        <p><strong>entrada_gratuita:</strong> {{ item.entrada_gratuita }}</p>
+    </div>
+  {% empty %}
+    <p>Nenhuma trilha cadastrada.</p>
+  {% endfor %}
+  </div>
+</div>
+
+<!-- Script para alternar visibilidade -->
+<script>
+function mostrarConteudo(id) {
+  const secoes = document.querySelectorAll('.conteudo');
+  secoes.forEach(secao => secao.style.display = 'none');
+  document.getElementById(id).style.display = 'block';
+}
+</script>
+<!-- ====================================== FINAL PARTE DE APRESENTAÇÕES DOS ATRATIVOS  ==================================================== -->
+
+
+
+
+<style>
+    .div_map{
+      
+        width: 80%;
+        margin: 100px auto;
+      
+    }
+  #map {
+    
+      width: 95%;
+      height: 500px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      margin: 30px auto;
+      max-width: 1000px;
+    }
+    .titulo_map{
+      
+        font-family: 'Yantramanav', sans-serif;
+        
+    }
+</style>
+
+<div class="div_map">
+    
+    <div class="intro-text">
+    <h1  class="titulo_map"> ROTA ATE CHEGAR EM {{city.nome | upper}}</h1>
+    </div>
+
+    <div class="container-mapa">
+    <div id="map"></div>
+    </div>
+
+
+</div>
+
+
+<!-- Código do mapa e carregamento -->
+
+<script>
+  let map, geocoder, directionsService, directionsRenderer;
+
+  function initMap() {
+    map = new google.maps.Map(document.getElementById("map"), {
+      center: { lat: -12.5, lng: -41.4 },
+      zoom: 7,
+      mapTypeId: 'satellite'
+    });
+
+    geocoder = new google.maps.Geocoder();
+    directionsService = new google.maps.DirectionsService();
+    directionsRenderer = new google.maps.DirectionsRenderer({ map: map });
+
+    // Cidade vinda do Django
+    const cidadeDjango = "{{ city.nome|escapejs }}";
+
+    // Detecta a localização do usuário
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const posicaoAtual = new google.maps.LatLng(
+            position.coords.latitude,
+            position.coords.longitude
+          );
+
+          buscarERotear(cidadeDjango, posicaoAtual);
+        },
+        () => alert("Não foi possível detectar sua localização.")
+      );
+    } else {
+      alert("Seu navegador não suporta geolocalização.");
+    }
+  }
+
+  function buscarERotear(cidade, origem) {
+    geocoder.geocode({ address: cidade }, (results, status) => {
+      if (status === "OK") {
+        const destino = results[0].geometry.location;
+
+        // Traça a rota
+        directionsService.route({
+          origin: origem,
+          destination: destino,
+          travelMode: google.maps.TravelMode.DRIVING // ou WALKING
+        }, (response, status) => {
+          if (status === "OK") {
+            directionsRenderer.setDirections(response);
+            mostrarLocais(destino);
+          } else {
+            alert("Não foi possível traçar a rota: " + status);
+          }
+        });
+      } else {
+        alert("Cidade não encontrada.");
+      }
+    });
+  }
+
+  function mostrarLocais(local) {
+    const service = new google.maps.places.PlacesService(map);
+    const tipos = ['lodging', 'restaurant', 'tourist_attraction'];
+    const icones = {
+      lodging: 'https://maps.gstatic.com/mapfiles/place_api/icons/v1/png_71/lodging-71.png',
+      restaurant: 'https://maps.gstatic.com/mapfiles/place_api/icons/v1/png_71/restaurant-71.png',
+      tourist_attraction: 'https://maps.gstatic.com/mapfiles/place_api/icons/v1/png_71/attraction-71.png'
+    };
+
+    tipos.forEach(tipo => {
+      service.nearbySearch({
+        location: local,
+        radius: 3000,
+        type: tipo
+      }, (results, status) => {
+        if (status === google.maps.places.PlacesServiceStatus.OK) {
+          results.forEach(place => {
+            new google.maps.Marker({
+              map,
+              position: place.geometry.location,
+              title: place.name,
+              icon: icones[tipo]
+            });
+          });
+        }
+      });
+    });
+  }
+</script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCTfAzaBYj5WgXwy2XKMBWQM61eifASb3o&libraries=places&callback=initMap" async defer></script>
+
+
+
+
+
+
+
+
+{% endblock conteudo %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

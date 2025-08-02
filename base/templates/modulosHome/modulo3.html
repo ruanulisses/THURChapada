@@ -1,0 +1,257 @@
+{% load static %}
+
+<!--  ==================================  CAMPOS DE NOTIFICAÇÕES  ========================================================== -->
+<style>
+  /* Container geral */
+  .notificacao_container {
+    width: 85%;
+    height: 700px;
+    margin: 100px auto ;
+    display: flex;
+    gap: 10px;
+    border-radius: 15px;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    
+  }
+
+  /* Título da seção */
+  .titulo_notificacao {
+    height: 50px;
+    width: 100%;
+    padding: 30px 90px;
+    border-radius:15px  15px 0 0;
+    font-family: Arial, sans-serif;
+    font-size: 50px;
+    font-weight: 700;
+    color: #000000;
+   
+    user-select: none;
+    margin-bottom: 10px;
+  
+    
+  }
+
+  /* Container da notícia principal */
+  .notificacao_container_1 {
+    width: 50%;
+    height: 97%;
+    margin:  10px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    box-shadow: 1px 1px 5px #00000088;
+    background-color: #fff;
+  
+  }
+  .notificacao_container_1_img :hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  }
+  .notificacao_container_1 img {
+    width: 100%;
+    height: 100%;
+    
+    object-fit: cover;
+    display: block;
+    border-radius: 0 0 15px 15px;
+  }
+
+  /* Texto da notícia principal com gradiente */
+  .titulo_noticia {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 60px 30px;
+    width: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,1.75), rgba(0,0,0,0));
+    color: white;
+    border-radius: 0 0 15px 15px;
+  
+  }
+  .titulo_noticia_2 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 30px 30px;
+    width: 80%;
+    background: linear-gradient(to top, rgba(0,0,0,1.75), rgba(0,0,0,0));
+    color: white;
+    border-radius: 0 0 15px 15px;
+    box-shadow: 1px 1px 5px #00000088;
+  
+  }
+  .titulo_noticia h2 {
+    font-size: 30px;
+    margin: 0 0 8px 0;
+    font-weight: 700;
+    text-shadow: 0 0 8px rgba(0,0,0,0.7);
+    
+  }
+  .titulo_noticia p {
+    font-size: 17px;
+    margin: 0;
+    text-shadow: 0 0 5px rgba(0,0,0,0.6);
+  }
+
+  /* Container das miniaturas */
+  .notificacao_container_2 {
+    width: 50%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 16px;
+    padding: 10px;
+    box-sizing: border-box;
+  }
+
+  /* Miniaturas individuais */
+  .miniatura {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, filter 0.3s ease;
+  }
+  .miniatura img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    filter:blur(0.5px);
+    transition: transform 0.3s ease;
+  }
+  .miniatura:hover {
+    transform: scale(1.05);
+    filter: brightness(0.85);
+  }
+  .miniatura:hover img {
+    transform: scale(1.0);
+  }
+
+  /* Responsividade */
+  @media (max-width: 900px) {
+    .notificacao_container {
+      flex-direction: column;
+      height: auto;
+    }
+    .notificacao_container_1,
+    .notificacao_container_2 {
+      width: 100%;
+      height: auto;
+    }
+    .notificacao_container_2 {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 12px;
+    }
+    .titulo_notificacao {
+      margin-left: 20px;
+      font-size: 24px;
+      padding: 10px 20px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .notificacao_container_2 {
+      grid-template-columns: 1fr;
+      grid-template-rows: repeat(4, 200px);
+    }
+  }
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+
+<div class="notificacao_container">
+  <!-- Notícia principal -->
+  <div class="notificacao_container_1">
+    <h1 class="titulo_notificacao">NOTÍCIAS LOCAIS</h1>
+    <img src="{% static 'img/R.jpeg' %}" class="notificacao_container_1_img" alt="Imagem principal">
+    <div class="titulo_noticia">
+      <h2>TÍTULO DA NOTÍCIA</h2>
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Iure quas dolore totam adipisci.</p>
+    </div>
+  </div>
+
+  <!-- Outras notícias -->
+  <div class="notificacao_container_2">
+    <div class="miniatura">
+      <img src="{% static 'img/R.jpeg' %}" alt="Notícia 1">
+      <div class="titulo_noticia_2">
+        <h2>TÍTULO DA NOTÍCIA</h2>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Iure quas dolore totam adipisci.</p>
+      </div>
+    </div>
+    <div class="miniatura">
+      <img src="{% static 'img/R.jpeg' %}" alt="Notícia 2">
+      <div class="titulo_noticia_2">
+        <h2>TÍTULO DA NOTÍCIA</h2>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Iure quas dolore totam adipisci.</p>
+      </div>
+    </div>
+    <div class="miniatura">
+      <img src="{% static 'img/R.jpeg' %}" alt="Notícia 3">
+      <div class="titulo_noticia_2">
+        <h2>TÍTULO DA NOTÍCIA</h2>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Iure quas dolore totam adipisci.</p>
+      </div>
+    </div>
+    <div class="miniatura">
+      <img src="{% static 'img/R.jpeg' %}" alt="Notícia 4">
+      <div class="titulo_noticia_2">
+        <h2>TÍTULO DA NOTÍCIA</h2>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Iure quas dolore totam adipisci.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ================================= FINAL DE CAMPOS DAS NOTIFICAÇÕES ==================================================== -->
+
+
+<!-- ===================================== ANEIS DE DESINGS ================================================================= -->
+<style>
+
+  .circulo-decorativo_2 {
+    display: none;
+    position: relative;
+    top: 300px; /* ajuste a posição conforme necessário */
+    left: 1300px ; /* empurra parte do círculo pra fora da tela */
+    width: 430px;
+    height: 430px;
+    border-radius: 50%;
+    border: 20px solid black; /* ou outra cor que combine */
+    z-index: -1; /* fica atrás do conteúdo */
+  }
+
+  .anel_1, .anel_2 {
+    display: none;
+    position: absolute;
+    margin-left: -150px;
+    margin-top: -40px;
+    border-radius: 50%;
+    border: 2px solid black; /* ou outra cor que combine */
+  }
+
+  .anel_1 {
+    width: 160px;
+    height: 160px;
+    top: 70px;
+    left: 100px;
+  }
+
+  .anel_2 {
+    width: 200px;
+    height: 200px;
+    top: 50px;
+    left: 80px;
+  }
+</style>
+<div class="circulo-decorativo_2">
+  <div class="anel_1"></div>
+  <div class="anel_2"></div>
+</div>
+<!-- ======================================= FINAL DOS ANEIS DE DESINGS ======================================================-->

@@ -1,0 +1,158 @@
+{% extends 'baseAdm.html' %}
+
+{% block title %}Adicionar Ponto turístico {% endblock title %}
+
+{% block titulo %}Adicionar Ponto turístico {% endblock titulo %}
+
+{% block conteudo %}
+<style>
+    form {
+        background-color: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        max-width: 600px;
+        margin: 40px auto;
+    }
+
+    label {
+        font-weight: bold;
+        margin-bottom: 5px;
+        display: block;
+        color: #555;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    select {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+    textarea {
+        resize: none;
+    }
+
+    input[type="file"] {
+        margin-bottom: 15px;
+    }
+
+    input[type="submit"] {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #0056b3;
+    }
+
+    #map {
+        height: 300px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+    }
+</style>
+
+<h1>Adicionar ponto turístico em {{ city.nome }}</h1>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <label for="pont_turis_nome">Nome do ponto turístico:</label>
+    <input type="text" id="pont_turis_nome" name="pont_turis_nome" required>
+
+    <label for="pont_turis_endereco">Endereço do ponto turístico:</label>
+    <input type="text" id="pont_turis_endereco" name="pont_turis_endereco" required>
+
+    <label for="nivel">Nível:</label>
+    <select id="nivel" name="nivel" required>
+        <option value="">Selecione o nível</option>
+        <option value="Iniciante">Iniciante</option>
+        <option value="Intermediario">Intermediário</option>
+        <option value="NenhumaDificuldade">Nenhuma dificuldade</option>
+    </select>
+
+    <label for="tipo">Tipo:</label>
+    <select id="tipo" name="tipo" required>
+        <option value="">Selecione o tipo</option>
+        <option value="trilha">Trilha</option>
+        <option value="cachoeira">Cachoeira</option>
+        <option value="historia">História</option>
+        <option value="cultura">Cultura</option>
+        <option value="mirante">Mirante</option>
+        <option value="outro">Outro</option>
+    </select>
+
+    <label for="pont_turis_descricao">Descrição do ponto turístico:</label>
+    <textarea id="pont_turis_descricao" name="pont_turis_descricao" rows="4" cols="40"></textarea>
+
+    <label for="pont_turis_horario_funcionamento">Horário de funcionamento:</label>
+    <input type="text" id="pont_turis_horario_funcionamento" name="pont_turis_horario_funcionamento" required>
+
+    <label for="pont_turis_entrada_gratuita">Entrada gratuita:</label>
+    <input type="text" id="pont_turis_entrada_gratuita" name="pont_turis_entrada_gratuita" required>
+
+    <label for="latitude">Latitude:</label>
+    <input type="text" id="latitude" name="latitude" required readonly>
+
+    <label for="longitude">Longitude:</label>
+    <input type="text" id="longitude" name="longitude" required readonly>
+
+    <label>Escolha a localização no mapa:</label>
+    <div id="map"></div>
+
+    <label for="pont_turis_imagens">Imagens:</label>
+    <input type="file" name="pont_turis_imagens" multiple>
+
+    <input type="submit" value="Adicionar ponto turístico em {{ city.nome }}">
+</form>
+
+<!-- Leaflet CSS e JS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+    // Inicializar o mapa centrado numa coordenada padrão ou da cidade
+    var map = L.map('map').setView([-12.57, -41.39], 10);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: 'Map data © OpenStreetMap contributors'
+    }).addTo(map);
+
+    var marker;
+
+    function onMapClick(e) {
+        var lat = e.latlng.lat.toFixed(6);
+        var lng = e.latlng.lng.toFixed(6);
+
+        // Atualiza os inputs com as coordenadas
+        document.getElementById('latitude').value = lat;
+        document.getElementById('longitude').value = lng;
+
+        // Se já existe marcador, move ele. Senão, cria um novo.
+        if (marker) {
+            marker.setLatLng(e.latlng);
+        } else {
+            marker = L.marker(e.latlng, {draggable: true}).addTo(map);
+            marker.on('dragend', function(event) {
+                var position = event.target.getLatLng();
+                document.getElementById('latitude').value = position.lat.toFixed(6);
+                document.getElementById('longitude').value = position.lng.toFixed(6);
+            });
+        }
+    }
+
+    map.on('click', onMapClick);
+</script>
+
+{% endblock conteudo %}

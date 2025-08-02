@@ -1,0 +1,364 @@
+{% load static %}
+
+
+
+
+
+<!-- =======================================  PARTE DOS ATRATIVOS ============================================================-->
+
+<style>
+      .campos {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 50px;
+        padding: 20px;
+      }
+
+      .campo {
+        position:static;
+        width: 160px;
+        height: 70px;
+        border: 2px solid #020502;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: white;
+        color: #000000;
+        font-weight: bold;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        cursor: pointer;
+      }
+      .titulo_escolha{
+        text-align: center;
+        margin-top: -400px;
+        font-size: 40px;
+      
+      }
+      .campo:hover {
+        background-color: #01992f;
+        color: rgb(0, 0, 0);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      }
+      .conteudo {
+        display: flex;
+        flex-direction: column;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.8s ease;
+        position: absolute;
+        width: 100%;
+        z-index: 0;
+      }
+
+      .conteudo.visivel {
+        opacity: 1;
+        visibility: visible;
+        position: relative;
+        z-index: 1;
+      }
+            .conteudo {
+      width: 86%;
+      
+      margin: 0 auto;
+      display: flex;
+    
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .itens{
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .card {
+      width: 300px;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .card-titulo {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin: 15px 15px 5px;
+      color: #2c3e50;
+    }
+
+    .card p {
+      margin: 5px 15px 10px;
+      font-size: 0.95rem;
+      color: #444;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .img_pontos {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .ver-mais {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      font-weight: bold;
+      background-color: #01992f;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.8s ease;
+    }
+
+    .ver-mais:hover {
+      background-color: #017c28;
+    }
+    .ver-menos {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      font-weight: bold;
+      background-color: #01992f;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.8s ease;
+    }
+
+    .ver-menos:hover {
+      background-color: #017c28;
+    }
+</style>
+
+<h1 class="titulo_escolha">Viaje por<strong style="font-family: 'Yellowtail', cursive; font-size: 70px; color: #01992f; "> sabores, histórias e paisagens </strong></h1>
+<div class="campos">
+
+  <div class="campo" onclick="mostrarConteudo('cachoeira')">Cachoeira</div>
+  <div class="campo" onclick="mostrarConteudo('trilhas')">Trilhas</div>
+  <div class="campo" onclick="mostrarConteudo('cultura')">Cultura</div>
+  <div class="campo" onclick="mostrarConteudo('historia')">História</div>
+  <div class="campo" onclick="mostrarConteudo('gastronomia')">Gastronomia</div>
+</div>
+
+<!-- Trilhas -->
+<div id="cachoeira" class="conteudo visivel">
+  <div class="itens">
+  {% for item in cachoeira %}
+   <div class="card item-cachoeira" {% if forloop.counter > 8 %} style="display: none;" {% endif %}>
+      <div>
+          {% if item.imagens.all %}
+                <p class="text-center">
+                    <img src="{{ item.imagens.first.imagem.url }}" class="img_pontos">
+                </p>
+            {% else %}
+                <p class="text-center">
+                    <img src="{% static 'img/sem_imagem.jpg' %}" class="img_pontos">
+                </p>
+            {% endif %}
+        </div>
+        <h5 class="card-titulo">{{ item.nome }}</h5>
+        <p><strong>Endereço:</strong> {{ item.endereco }}</p>
+        <p><strong>horario_funcionamento:</strong> {{ item.horario_funcionamento }}</p>
+        <p><strong>entrada_gratuita:</strong> {{ item.entrada_gratuita }}</p>
+    </div>
+  {% empty %}
+    <p>Nenhuma trilha cadastrada.</p>
+  {% endfor %}
+  </div>
+  <button class="ver-mais" data-categoria="cachoeira">Ver mais</button>
+  <button class="ver-menos" data-categoria="cachoeira" style="display: none;">Ver menos</button>
+</div>
+
+<div id="trilhas" class="conteudo" >
+   <div class="itens">
+  {% for item in trilhas %}
+    <div class="card">
+      <div>
+          {% if item.imagens.all %}
+                <p class="text-center">
+                    <img src="{{ item.imagens.first.imagem.url }}" class="img_pontos">
+                </p>
+            {% else %}
+                <p class="text-center">
+                    <img src="{% static 'img/sem_imagem.jpg' %}" class="img_pontos">
+                </p>
+            {% endif %}
+        </div>
+        <h5 class="card-titulo">{{ item.nome }}</h5>
+        <p><strong>Endereço:</strong> {{ item.endereco }}</p>
+        <p><strong>horario_funcionamento:</strong> {{ item.horario_funcionamento }}</p>
+        <p><strong>entrada_gratuita:</strong> {{ item.entrada_gratuita }}</p>
+    </div>
+  {% empty %}
+    <p>Nenhuma trilha cadastrada.</p>
+  {% endfor %}
+  </div>
+</div>
+
+<!-- Cultura -->
+<div id="cultura" class="conteudo" >
+   <div class="itens">
+  {% for item in cultura %}
+    <div class="card">
+      <div>
+          {% if item.imagens.all %}
+                <p class="text-center">
+                    <img src="{{ item.imagens.first.imagem.url }}" class="img_pontos">
+                </p>
+            {% else %}
+                <p class="text-center">
+                    <img src="{% static 'img/sem_imagem.jpg' %}" class="img_pontos">
+                </p>
+            {% endif %}
+        </div>
+        <h5 class="card-titulo">{{ item.nome }}</h5>
+        <p><strong>Endereço:</strong> {{ item.endereco }}</p>
+        <p><strong>horario_funcionamento:</strong> {{ item.horario_funcionamento }}</p>
+        <p><strong>entrada_gratuita:</strong> {{ item.entrada_gratuita }}</p>
+    </div>
+  {% empty %}
+    <p>Nenhuma trilha cadastrada.</p>
+  {% endfor %}
+  </div>
+</div>
+
+<!-- História -->
+<div id="historia" class="conteudo" >
+   <div class="itens">
+  {% for item in historia %}
+    <div class="card">
+      <div>
+          {% if item.imagens.all %}
+                <p class="text-center">
+                    <img src="{{ item.imagens.first.imagem.url }}" class="img_pontos">
+                </p>
+            {% else %}
+                <p class="text-center">
+                    <img src="{% static 'img/sem_imagem.jpg' %}" class="img_pontos">
+                </p>
+            {% endif %}
+        </div>
+        <h5 class="card-titulo">{{ item.nome }}</h5>
+        <p><strong>Endereço:</strong> {{ item.endereco }}</p>
+        <p><strong>horario_funcionamento:</strong> {{ item.horario_funcionamento }}</p>
+        <p><strong>entrada_gratuita:</strong> {{ item.entrada_gratuita }}</p>
+    </div>
+  {% empty %}
+    <p>Nenhuma trilha cadastrada.</p>
+  {% endfor %}
+  </div>
+</div>
+
+<!-- Gastronomia -->
+<div id="gastronomia" class="conteudo" >
+   <div class="itens">
+  {% for item in gastronomia %}
+    <div class="card">
+      <div>
+          {% if item.imagens.all %}
+                <p class="text-center">
+                    <img src="{{ item.imagens.first.imagem.url }}" class="img_pontos">
+                </p>
+            {% else %}
+                <p class="text-center">
+                    <img src="{% static 'img/sem_imagem.jpg' %}" class="img_pontos">
+                </p>
+            {% endif %}
+        </div>
+        <h5 class="card-titulo">{{ item.nome }}</h5>
+        <p><strong>Endereço:</strong> {{ item.endereco }}</p>
+        <p><strong>horario_funcionamento:</strong> {{ item.horario_funcionamento }}</p>
+        <p><strong>entrada_gratuita:</strong> {{ item.entrada_gratuita }}</p>
+    </div>
+  {% empty %}
+    <p>Nenhuma trilha cadastrada.</p>
+  {% endfor %}
+  </div>
+</div>
+
+<!-- Script para alternar visibilidade -->
+<script>
+  function mostrarConteudo(id) {
+    const secoes = document.querySelectorAll('.conteudo');
+    secoes.forEach(secao => secao.classList.remove('visivel'));
+    document.getElementById(id).classList.add('visivel');
+  }
+
+  document.querySelectorAll('.ver-mais').forEach(button => {
+    button.addEventListener('click', function () {
+      const categoria = this.getAttribute('data-categoria');
+      const itens = document.querySelectorAll(`.item-${categoria}`);
+      let count = 0;
+
+      for (let i = 0; i < itens.length; i++) {
+        if (itens[i].style.display === 'none') {
+          itens[i].style.display = 'flex';
+          count++;
+        }
+        if (count === 8) break;
+      }
+
+      // Mostrar o botão "ver menos"
+      const btnMenos = document.querySelector(`.ver-menos[data-categoria="${categoria}"]`);
+      btnMenos.style.display = 'block';
+
+      // Esconder "ver mais" se todos os itens já estão visíveis
+      const aindaEscondidos = Array.from(itens).filter(item => item.style.display === 'none');
+      if (aindaEscondidos.length === 0) {
+        this.style.display = 'none';
+      }
+    });
+  });
+
+  document.querySelectorAll('.ver-menos').forEach(button => {
+    button.addEventListener('click', function () {
+      const categoria = this.getAttribute('data-categoria');
+      const itens = document.querySelectorAll(`.item-${categoria}`);
+      let mostrados = Array.from(itens).filter(item => item.style.display !== 'none');
+      
+      // Esconde os últimos 8 que estavam visíveis
+      for (let i = mostrados.length - 1; i >= 8 && i >= mostrados.length - 8; i--) {
+        mostrados[i].style.display = 'none';
+      }
+
+      // Mostrar "ver mais" novamente
+      const btnMais = document.querySelector(`.ver-mais[data-categoria="${categoria}"]`);
+      btnMais.style.display = 'block';
+
+      // Esconde "ver menos" se só os 8 primeiros estão visíveis
+      const aindaMostrados = Array.from(itens).filter(item => item.style.display !== 'none');
+      if (aindaMostrados.length <= 8) {
+        this.style.display = 'none';
+      }
+    });
+  });
+</script>
+<!-- ====================================== FINAL PARTE DE APRESENTAÇÕES DOS ATRATIVOS  ==================================================== -->

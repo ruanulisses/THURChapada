@@ -1,0 +1,99 @@
+{% extends 'baseAdm.html' %}
+
+{% block title %}Adicionar Cidade e Hotel{% endblock title %}
+
+{% block titulo %}Adicionar Nova Cidade e Hotel{% endblock titulo %}
+
+{% block conteudo %}
+<style>
+    form {
+        background-color: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        max-width: 500px;
+        margin: 40px auto;
+    }
+
+    h1 {
+        text-align: center;
+        color: #333;
+    }
+
+    label {
+        font-weight: bold;
+        margin-bottom: 5px;
+        display: block;
+        color: #555;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+    textarea {
+        resize: none; /* Desabilita o redimensionamento */
+    }
+
+    input[type="file"] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+    input[type="submit"] {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background-color 0.3s;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #0056b3;
+    }
+</style>
+
+<h1>adicionar hotel na cidade {{city.nome}}</h1>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    
+    <h2>Adicionar Hotel</h2>
+        <p><label for="imagens">Imagens do Hotel:</label></p>
+    <p><input type="file" id="imagens" name="imagens" accept="image/*" multiple ></p>
+
+    <p><label for="hotel_nome">Nome do Hotel:</label></p>
+    <p><input type="text" id="hotel_nome" name="hotel_nome" required></p>
+    
+    <p><label for="hotel_endereco">Endereço do Hotel:</label></p>
+    <p><input type="text" id="hotel_endereco" name="hotel_endereco" required></p>
+    
+    <p><label for="hotel_telefone">Telefone do Hotel:</label></p>
+    <p><input type="text" id="hotel_telefone" name="hotel_telefone"></p>
+    
+    <p><label for="hotel_descricao">Descrição do Hotel:</label></p>
+    <p><textarea id="hotel_descricao" name="hotel_descricao" rows="4" cols="40"></textarea></p>
+    
+    <p><label for="hotel_estrelas">Estrelas do Hotel:</label></p>
+    <p><input type="number" id="hotel_estrelas" name="hotel_estrelas" min="1" max="5" required></p>
+    
+    <p><label for="cidade">Cidade:</label></p>
+
+    <p>
+        <input type="submit" value="Adicionar Cidade e Hotel">
+    </p>
+</form>
+{% endblock conteudo %}

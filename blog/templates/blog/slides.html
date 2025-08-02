@@ -1,0 +1,93 @@
+{% extends "baseAdm.html" %}
+
+{% load static %}
+
+{% block conteudo %}
+<style>
+    form {
+        background-color: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        max-width: 500px;
+        margin: 40px auto;
+    }
+
+    h1 {
+        text-align: center;
+        color: #333;
+    }
+
+    label {
+        font-weight: bold;
+        margin-bottom: 5px;
+        display: block;
+        color: #555;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+    textarea {
+        resize: none; /* Desabilita o redimensionamento */
+    }
+
+    input[type="file"] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+    input[type="submit"] {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background-color 0.3s;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #0056b3;
+    }
+</style>
+ 
+
+<div>
+    <hr>
+    {% for fotos in imagens %}
+        {% if fotos.imagens.all %}
+            <p class="text-center">
+                <img src="{{ fotos.imagens.first.imagem.url }}" class="img_pontos">
+            </p>
+        {% else %}
+            <p class="text-center">
+                <img src="{% static 'img/sem_imagem.jpg' %}" class="img_pontos">
+            </p>
+         {% endif %}
+    
+        <h5 class="card-titulo">{{ fotos.nome }}</h5>
+    
+    {% endfor %}
+
+    
+</div>
+
+{% endblock conteudo %}
+
+
+
+

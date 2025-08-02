@@ -1,0 +1,343 @@
+<!-- {% load static %} -->
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+    }
+    a {
+        color: #000000;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+    a:hover {
+        opacity: 0.5;
+    }
+    .logo {
+        font-size: 24px;
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    nav {
+        top: 0;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        height: 8vh;
+        z-index: 999;
+        position: fixed;
+        background-color: #ffffff;
+        color: #000000;
+    }
+    nav.scrolled {
+        border-bottom: 1px solid #cccccc;
+        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+    }
+    .nav-list {
+        font-size: 20px;
+        list-style: none;
+        display: flex;
+        gap: 34px;
+    }
+
+    /* Botão hambúrguer */
+    .mobile-menu {
+        display: none;
+        cursor: pointer;
+    }
+    .mobile-menu div {
+        width: 32px;
+        height: 2px;
+        background: #000; /* linhas pretas para contrastar no fundo branco */
+        margin: 8px;
+        transition: 0.3s;
+    }
+
+
+
+    @media (max-width: 768px) {
+        nav {
+            padding: 0 15px;
+            justify-content: space-around;
+        }
+
+        .logo {
+            font-size: 18px;
+        }
+
+        /* Ajuste do menu lateral */
+        .nav-list {
+            position: fixed;
+            top: 0;
+            right: -100%; /* escondido */
+            height: 400px;
+            width: 75vw; /* largura no celular */
+            background: #fff;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            transition: right 0.3s ease-in-out;
+            z-index: 999;
+            border-radius: 20px 0 0 20px;
+        }
+
+
+        .nav-list li a {
+            font-size: 20px;
+            padding: 10px;
+        }
+
+        .nav-list.active {
+            right: 0; /* aparece */
+        }
+
+        /* Botão hambúrguer maior para facilitar clique */
+        .mobile-menu {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .mobile-menu div {
+            
+            width: 28px;
+            height: 3px;
+            background: #000;
+            margin: 4px 0;
+            transition: 0.3s;
+        }
+
+        /* Dropdown ajustado no mobile */
+        .dropdown {
+            flex-direction: column;
+            align-items: center;
+            font-size: 14px;
+
+            
+
+        }
+        .dropdown-content {
+            position: fixed; /* fica abaixo do nome */
+    
+            width: 100%;
+            box-shadow: none;
+            padding: 10px;
+            margin-top: -400px;
+        }
+        .dropdown-content a {
+            font-size: 16px;
+            text-align: center;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .logo {
+            font-size: 16px;
+        }
+        
+        .nav-list {
+            margin-top: 60px;
+            width: 80vw;
+        }
+
+        .nav-list li a {
+            font-size: 18px;
+        }
+
+        .dropdown {
+            font-size: 12px;
+        }
+    
+    }
+
+    @keyframes navLinkFade {
+        from {
+            opacity: 0;
+            transform: translateX(50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .mobile-menu.active .line1 {
+        transform: rotate(-45deg) translate(-8px, 8px);
+    }
+    .mobile-menu.active .line2 {
+        opacity: 0;
+    }
+    .mobile-menu.active .line3 {
+        transform: rotate(45deg) translate(-5px, -7px);
+    }
+
+    .dropdown {
+        color: rgb(0, 0, 0);
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        font-size: 17px;
+    }
+    .dropdown-content {
+        display: none; /* escondido por padrão */
+        background-color: #ffffff;
+        min-width: 160px;
+        box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+        z-index: 1000;
+        position: absolute;
+        
+    }
+    .dropdown-content a {
+        color: black;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+    }
+    .dropdown-content a:hover {
+        background-color: #f1f1f1;
+    }
+</style>
+
+<nav>
+    <a class="logo" style="font-family: 'Yantramanav', sans-serif;" href="/">
+        <img style="width: 40px;" src="chapada-removebg-preview.png" alt="">THURChapada
+    </a>
+
+    <div class="mobile-menu">
+        <div class="line1"  style="background-color: #000;"></div>
+        <div class="line2" style="background-color: #000;"></div>
+        <div class="line3"style="background-color: #000;"></div>
+    </div>
+
+    <ul class="nav-list" style="font-family: 'Yantramanav', sans-serif;">
+        <li><a href="{% url 'index' %}">Inicio</a></li>
+        <li><a href="#" class="btn-sobre">Sobre a Chapada</a></li>
+        <li><a href="{% url 'programar_roteiro' %}" class="btn-cidade">Roteiros e Experiências</a></li>
+        <li><a href="/" class="btn-contato">Cultura e Historia</a></li>
+        <li><a href="/" class="btn-contato">Contato</a></li>
+    </ul>
+
+    <li class="dropdown">
+        {% if user.is_authenticated %}
+            <img src="{{ user.imagem.url }}" alt="Foto do usuário" class="foto_usuario" style="width: 50px; height: 50px; border-radius: 50%;">
+            <h5 class="nome_usuario">{{ user.username }}</h5>
+            <div class="dropdown-content" style="margin-top: 450px; margin-left: -100px; padding: 20px; background: #fff; color: #333; border-radius: 8px; width: 300px;">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div style="text-align: center; margin-bottom: 15px;">
+                        <img src="{{ user.imagem.url }}" alt="Foto do usuário" class="foto_usuario" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid #357ABD;">
+                        <input type="file" name="imagem" accept="image/*" style="margin-top: 10px;">
+                    </div>
+                    <label for="username" style="font-weight: 600;">Nome de Usuário</label>
+                    <input type="text" id="username" name="username" value="{{ user.username }}" style="width: 100%; padding: 8px; margin-bottom: 15px; border-radius: 5px; border: 1px solid #ccc;">
+                    <label for="email" style="font-weight: 600;">Email</label>
+                    <input type="email" id="email" name="email" value="{{ user.email }}" style="width: 100%; padding: 8px; margin-bottom: 20px; border-radius: 5px; border: 1px solid #ccc;">
+                    <button type="submit" style="width: 100%; background-color: #357ABD; color: white; padding: 10px; border: none; border-radius: 5px; font-weight: 700; cursor: pointer;">
+                        Salvar Alterações
+                    </button>
+                </form>
+                <hr style="margin: 20px 0; border-color: #ddd;">
+                <a href="{% url 'logout' %}" style="color: #357ABD; font-weight: 600; text-decoration: none; display: block; text-align: center;">Sair</a>
+            </div>
+        {% else %}
+            <img src="{% static 'img/user-icon-on-transparent-background-free-png.webp' %}" class="foto_usuario" alt="Foto padrão" style="width: 70px; height: 40px;">
+            <h3 style="margin-left: -20px;">Visitante</h3>
+            <div class="dropdown-content" style="margin-top: 140px;">
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'cadastro' %}">Registrar</a>
+            </div>
+        {% endif %}
+    </li>
+</nav>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const mobileMenu = document.querySelector('.mobile-menu');
+    const navList = document.querySelector('.nav-list');
+    const dropdown = document.querySelector('.dropdown');
+    const dropdownContent = dropdown ? dropdown.querySelector('.dropdown-content') : null;
+
+    // Abrir/fechar menu hambúrguer
+    mobileMenu.addEventListener('click', (e) => {
+        e.stopPropagation();
+        // Fecha dropdown se estiver aberto
+        if (dropdownContent && dropdownContent.style.display === "block") {
+            dropdownContent.style.display = "none";
+        }
+        navList.classList.toggle('active');
+        mobileMenu.classList.toggle('active');
+    });
+
+    // Abrir/fechar dropdown de perfil
+    if (dropdown) {
+        dropdown.addEventListener('click', (e) => {
+            e.stopPropagation();
+            // Fecha menu hambúrguer se estiver aberto
+            if (navList.classList.contains('active')) {
+                navList.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            }
+            dropdownContent.style.display =
+                (dropdownContent.style.display === "block") ? "none" : "block";
+        });
+    }
+
+    // Fechar tudo ao clicar fora
+    document.addEventListener('click', () => {
+        if (dropdownContent) dropdownContent.style.display = "none";
+        navList.classList.remove('active');
+        mobileMenu.classList.remove('active');
+    });
+
+    // Fecha menu ao clicar em link
+    document.querySelectorAll('.nav-list li a').forEach(link => {
+        link.addEventListener('click', () => {
+            navList.classList.remove('active');
+            mobileMenu.classList.remove('active');
+            if (dropdownContent) dropdownContent.style.display = "none";
+        });
+    });
+
+    // Efeito scroll
+    window.addEventListener('scroll', function () {
+        const nav = document.querySelector('nav');
+        if (window.scrollY > 0) {
+            nav.classList.add('scrolled');
+        } else {
+            nav.classList.remove('scrolled');
+        }
+    });
+});
+</script>
+
+<style>
+@media (max-width: 768px) {
+    /* Perfil e menu juntos no mobile */
+   
+
+    .dropdown-content {
+        position: static;
+        display: none;
+        width: 100%;
+        background: #fff;
+        box-shadow: none;
+        padding: 10px;
+        text-align: center;
+    }
+
+    .dropdown-content a {
+        font-size: 16px;
+        display: block;
+        padding: 10px;
+    }
+
+    .dropdown.active .dropdown-content {
+        display: block;
+    }
+}
+</style>

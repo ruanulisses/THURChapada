@@ -1,0 +1,238 @@
+{% load static %}
+<style>
+  html {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+  ::-webkit-scrollbar {
+    display: none;
+  }
+  * {
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  }
+  .slider {
+    position: relative;
+    width: 100%;
+    max-width: 100%; /* largura máxima */
+    overflow: hidden;
+    margin: 150px auto;
+    z-index: 1;
+  }
+  .slides {
+    position: relative;
+    width: 100%;
+    height: 550px; /* altura fixa */
+  }
+  .slide {
+    box-sizing: border-box;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 550px; /* mesma altura da imagem */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s ease-in-out;
+    transform: scale(1.05);
+  }
+  .slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    transition: transform 1.5s ease-in-out;
+  }
+  .slide img {
+    width: 100%;
+    height: 550px;
+    object-fit: cover;
+  }
+  .slider button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: transparent;
+    color: #c1e1a7;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+  }
+  .prev {
+    left: 2px;
+    font-size: 50px;
+  }
+  .next {
+    right: 2px;
+    font-size: 50px;
+  }
+  .conteudo_apresentacao{
+    position: relative;
+     z-index: 1;
+      margin-top: -530px;
+       margin-left: 100px;
+        font-size: 23px; 
+        color: white;
+         display: flex;
+          flex-direction: column;
+           gap: 15px; 
+  }
+
+  /* ===== Responsividade ===== */
+/* Tablets e celulares grandes */
+@media (max-width: 768px) {
+  .slides,
+  .slide,
+  .slide img {
+    width: 100%;
+    height: auto; /* mantém proporção da imagem */
+  }
+
+  .slider button.prev,
+  .slider button.next {
+    font-size: 40px;
+    padding: 8px;
+  }
+
+  .conteudo_apresentacao {
+    margin-top: -280px;
+    margin-left: -130px;
+    font-size: 18px;
+    max-width: 90vw;
+    gap: 10px;
+  }
+
+  .conteudo_apresentacao h1 {
+    font-size: 42px;
+  }
+
+  .conteudo_apresentacao strong {
+    font-size: 60px !important;
+  }
+
+  .conteudo_apresentacao button {
+    width: 200px;
+    height: 45px;
+    font-size: 18px;
+  }
+}
+
+/* Celulares pequenos */
+@media (max-width: 480px) {
+  .slides,
+  .slide,
+  .slide img {
+    width: 100%;
+    height: 10px; /* mantém proporção da imagem */
+  }
+
+  .slider button.prev,
+  .slider button.next {
+    font-size: 30px;
+    padding: 6px;
+  }
+
+  .conteudo_apresentacao {
+    margin-top: -140px;
+    font-size: 14px;
+    gap: 6px;
+  }
+
+  .conteudo_apresentacao h1 {
+    font-size: 28px;
+  }
+
+  .conteudo_apresentacao strong {
+    font-size: 40px !important;
+  }
+
+  .conteudo_apresentacao button {
+    width: 160px;
+    height: 38px;
+    font-size: 14px;
+    padding: 6px;
+  }
+}
+
+</style>
+
+<link rel="stylesheet" href="{% static 'css\home.css' %}">
+<link rel="stylesheet" href="{% static 'css\slides.css' %}">
+<link rel="stylesheet" href="{% static 'css\nav.css' %}">
+
+<div style="
+    position: absolute;
+    margin-top: -36px;
+    left: 0;
+    width: 100%;
+    z-index: 9;        /* bem alto */
+    
+">
+  <img style="width: 100%;" src="{%  static 'img\divisao_cima_transparente.png' %}" alt="">
+</div>
+
+
+<!-- ================================== ==== SLIDES DE FOTOS ======================================== -->
+
+
+<div class="container">
+  <div class="slider">
+    <div class="slides">
+      <div class="slide active">
+        <div> 
+          <img src="{% static 'img/slider1/Pai_Inacio.png' %}" alt="Imagem 1">
+        </div>
+        
+        <!-- <div class="caption" >Pai Inácio</div> -->
+      </div>
+
+      <div class="slide">
+        <div>
+          <img src="{% static 'img/slider1/pratinha.png' %}" alt="Imagem 2">
+        </div>
+        
+        <!-- <div class="caption">Pratinha</div> -->
+      </div>
+
+      <div class="slide">
+        <img src="{% static 'img/slider1/Buracao.png' %}" alt="Imagem 3">
+        <!-- <div class="caption">Buração</div> -->
+      </div>
+
+      <div class="slide">
+        <img src="{% static 'img/slider1/Fumacinha.png' %}" alt="Imagem 4">
+        <!-- <div class="caption">Fumacinha</div> -->
+      </div>
+
+      <div class="slide">
+        <img src="{% static 'img/slider1/poco_azul.png' %}" alt="Imagem 4">
+        <!-- <div class="caption">Poço Azul</div> -->
+      </div>
+    </div>
+
+
+  </div>
+
+</div>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Cedarville+Cursive&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Yantramanav:wght@100;300;400;500;700;900&family=Yellowtail&display=swap" rel="stylesheet">
+
+    <div  class="conteudo_apresentacao" style="position: relative; z-index: 1; margin-top: -530px; margin-left: 100px; font-size: 23px; color: white; display: flex; flex-direction: column; gap: 15px; ">
+        <h1>Descrubra a magia da <strong style="font-family: 'Yellowtail',  cursive; font-weight: 400; font-size: 90px;">Chapada Diamatina</strong> </h1>
+
+
+        <button class="next" style="color: white; background-color: red ; width: 250px; height: 50px; font-size: 20px; padding: 10px; border-radius: 15px; "> Explore a Chapada</button>
+
+  </div>
+<!-- ================================== ==== FINAL DO SLIDES DE FOTOS ======================================== -->
+<div style="
+  position:relative;
+
+  margin-top: 130px;
+  left: 0;
+  width: 100%;
+  z-index: 1 ;
+">
+  <img style="width: 100%;" src="{% static 'img\imagem_transparente.png' %}" alt="">
+</div>

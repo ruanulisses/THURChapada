@@ -1,0 +1,63 @@
+
+
+.cidades{
+    width: 95%;
+    height: 420px;
+    display: flex;
+    flex-direction: row;
+    margin: 50px auto;
+    gap: 30px;
+    color: black;
+    
+}
+
+.cidade{
+    width: 350px;
+    font-size: 20px ;
+    border: 1px solid black;
+}
+.card{
+    margin: auto;
+    max-width: 300px;
+    overflow-wrap: break-word;
+    position: relative;
+    display: flex; /* Usar flexbox para organizar o conteúdo */
+    flex-direction: column; /* Organiza os itens em coluna */
+    height: 200px; /* Defina uma altura fixa para o card */
+}
+.card-titulo{
+    font-size: 30px;
+}
+
+
+.btn_aed {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    padding: 15px; /* Preenchimento */
+    text-align: center; /* Centraliza o texto */
+}
+
+.btn_aed a {
+    color: black; /* Cor do texto */
+    text-decoration: none; /* Remove o sublinhado */
+    background-color: #9bbfe6;
+    padding: 5px 10px;
+    
+    border: 1px solid transparent; /* Borda inicial */
+    border-radius: 5px; /* Bordas arredondadas */
+    transition: background-color 0.3s, color 0.3s; /* Transição suave */
+}
+
+.btn_aed a:hover {
+    background-color: #007bff; /* Cor de fundo ao passar o mouse */
+    color: white; /* Cor do texto ao passar o mouse */
+    border: 1px solid #007bff; /* Borda ao passar o mouse */
+}
+
+.btn_aed a:active {
+    background-color: #0056b3; /* Cor de fundo ao clicar */
+    color: white; /* Cor do texto ao clicar */
+}

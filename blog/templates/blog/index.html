@@ -1,0 +1,102 @@
+{% extends 'baseAdm.html' %}
+
+{% load static %}
+
+{% block conteudo %}
+<hr>
+<nav>
+    <form class="form-inline m-1">
+        <input class="form mr-sm-2" type="search" name="pesq" placeholder="Pesquisar" aria-label="Pesquisar">
+        <button class="btn btn-outline-primary my-2 my-sm-0" type="submit">Pesquisar</button>
+    </form>
+    <h1>Cadastro de Cidades</h1>
+    <a class="btn btn-outline-primary my-2 my-sm-0" href="{% url 'add_cidades' %}">Cadastrar</a>
+    <a class="btn btn-outline-primary my-2 my-sm-0" href="{% url 'slides' %}">Slider</a>
+</nav>
+<hr>
+
+<style>
+  .lista-cidades {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+  }
+
+  .lista-cidades li {
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    width: 320px;
+    padding: 15px;
+    background-color: #f9f9f9;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .lista-cidades img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .card-titulo {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 10px;
+  }
+
+  .card-text {
+    margin: 5px 0;
+  }
+
+  .btn_aed {
+    position: relative;
+    margin-top: 12px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .btn_aed a {
+    background-color: #eee;
+    padding: 6px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: black;
+    font-weight: 500;
+    transition: background-color 0.2s;
+  }
+
+  .btn_aed a:hover {
+    background-color: #ddd;
+  }
+</style>
+
+<ul class="lista-cidades">
+  {% for city in cidade %}
+  <li>
+    {% if city.imagens.all %}
+      <img src="{{ city.imagens.first.imagem.url }}" alt="{{ city.nome }}">
+    {% else %}
+      <img src="{% static 'img/sem_imagem.jpg' %}" alt="Sem imagem">
+    {% endif %}
+
+    <h5 class="card-titulo">{{ city.nome }}</h5>
+    <p class="card-text"><strong>Estado:</strong> {{ city.estado }}</p>
+    <p class="card-text"><strong>País:</strong> {{ city.pais }}</p>
+    <p class="card-text"><strong>População:</strong> {{ city.populacao }}</p>
+    <p class="card-text"><strong>Área:</strong> {{ city.area }}</p>
+
+    <div class="btn_aed">
+      <a href="{% url 'cidade' city.id %}">Acessar</a>
+      <a href="{% url 'edit_cidade' city.id %}">Editar</a>
+      <a href="">Excluir</a>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+
+{% endblock conteudo %}

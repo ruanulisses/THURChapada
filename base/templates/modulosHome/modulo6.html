@@ -1,0 +1,194 @@
+{% load static %}
+
+
+
+
+<style>
+  .container-mapa {
+    display: flex;
+    flex-direction: row;
+    max-width: 1200px;
+    margin: 40px auto;
+    gap: 20px;
+  }
+
+  #map {
+    width: 70%;
+    height: 500px;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  }
+
+  #lista-atrativos {
+    width: 50%;
+    height: 500px;
+    background-color: white;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 20px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .cidade-chip-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .cidade-chip {  
+    width: 40%;
+    background-color: #a7a7a7;
+    padding: 10px 15px;
+    border-radius: 50px;
+    font-weight: 700;
+    color: black; 
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+
+  }
+
+  .cidade-chip:hover {
+    background-color: #555554;
+  }
+
+  .intro-text {
+    max-width: 900px;
+    margin: 40px auto 10px;
+    padding: 0 16px;
+    text-align: center;
+  }
+
+  .intro-text h1 {
+    font-size: 24px;
+    font-weight: bold;
+  }
+
+  .intro-text p {
+    font-size: 16px;
+    color: #444;
+  }
+</style>
+
+<div style="background-color: #dfe2e36a; width: 100%; height: 45rem; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-top: 100px;">
+  <div class="intro-text">
+    <h1 style=" position: relative;  font-size: 50px; color: #15232b; font-family: 'Yantramanav', sans-serif; ">Rotas pra Chapada Diamantina</h1>
+
+  </div>
+
+  <div class="container-mapa">
+    <div id="map"></div>
+    <div id="lista-atrativos">
+      <div class="cidade-chip-container">
+        <a href="#" class="cidade-chip" data-lat="-12.5659" data-lng="-41.3006">Lençóis</a>
+        <a href="#" class="cidade-chip" data-lat="-12.5221" data-lng="-41.3972">Mucugê</a>
+        <a href="#" class="cidade-chip" data-lat="-12.7208" data-lng="-41.5221">Ibicoara</a>
+        <a href="#" class="cidade-chip" data-lat="-12.6258" data-lng="-41.4235">Palmeiras</a>
+        <a href="#" class="cidade-chip" data-lat="-12.5182" data-lng="-41.2714">Andaraí</a>
+        <a href="#" class="cidade-chip" data-lat="-12.5798" data-lng="-41.3599">Vale do Capão</a>
+        <a href="#" class="cidade-chip" data-lat="-12.6286" data-lng="-41.4456">Igatu</a>
+        <a href="#" class="cidade-chip" data-lat="-13.0140" data-lng="-41.5203">Rio de Contas</a>
+        <a href="#" class="cidade-chip" data-lat="-12.4336" data-lng="-41.3614">Seabra</a>
+        <a href="#" class="cidade-chip" data-lat="-12.8922" data-lng="-41.5971">Nova Redenção</a>
+        <a href="#" class="cidade-chip" data-lat="-12.8403" data-lng="-41.4941">Iramaia</a>
+        <a href="#" class="cidade-chip" data-lat="-12.8043" data-lng="-41.5455">Jussiape</a>
+        <a href="#" class="cidade-chip" data-lat="-12.8937" data-lng="-41.7004">Piatã</a>
+        <a href="#" class="cidade-chip" data-lat="-12.7400" data-lng="-41.4042">Abaíra</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  let map;
+  let directionsService;
+  let directionsRenderer;
+  let userPosition = null;
+
+  function initMap() {
+    const centroChapada = { lat: -12.5, lng: -41.4 };
+
+    map = new google.maps.Map(document.getElementById("map"), {
+      center: centroChapada,
+      zoom: 9,
+      mapTypeId: 'terrain'
+    });
+
+    directionsService = new google.maps.DirectionsService();
+    directionsRenderer = new google.maps.DirectionsRenderer({ map: map });
+
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          userPosition = {
+            lat: position.coords.latitude,
+            lng: position.coords.longitude
+          };
+
+          new google.maps.Marker({
+            position: userPosition,
+            map: map,
+            title: "Você está aqui",
+            icon: "http://maps.google.com/mapfiles/ms/icons/blue-dot.png"
+          });
+
+          map.setCenter(userPosition);
+        },
+        () => {
+          alert("Não foi possível obter sua localização.");
+        }
+      );
+    } else {
+      alert("Navegador não suporta Geolocalização.");
+    }
+
+    // Adiciona evento de clique nos chips para traçar rota
+    const chips = document.querySelectorAll('.cidade-chip');
+    chips.forEach(chip => {
+      chip.addEventListener('click', function(e) {
+        e.preventDefault();
+        if (!userPosition) {
+          alert('Localização do usuário não disponível.');
+          return;
+        }
+        const destino = {
+          lat: parseFloat(this.getAttribute('data-lat')),
+          lng: parseFloat(this.getAttribute('data-lng'))
+        };
+        traçarRota(userPosition, destino);
+      });
+    });
+  }
+
+  function traçarRota(origem, destino) {
+    directionsService.route(
+      {
+        origin: origem,
+        destination: destino,
+        travelMode: google.maps.TravelMode.DRIVING
+      },
+      (response, status) => {
+        if (status === 'OK') {
+          directionsRenderer.setDirections(response);
+          const bounds = new google.maps.LatLngBounds();
+          bounds.extend(origem);
+          bounds.extend(destino);
+          map.fitBounds(bounds);
+        } else {
+          alert('Não foi possível traçar a rota: ' + status);
+        }
+      }
+    );
+  }
+</script>
+
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCTfAzaBYj5WgXwy2XKMBWQM61eifASb3o&callback=initMap" async defer></script>

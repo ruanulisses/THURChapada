@@ -1,0 +1,19 @@
+{% load static %}
+
+    <link rel="stylesheet" href="{% static 'css\navAdm.css' %}">
+    <nav>
+        <a class="logo" href="/"><img style="width: 40px;" src="chapada-removebg-preview.png" alt="">Thur-Chapada Admintração</a>
+        <div class="mobile-menu"> 
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+        <ul class="nav-list">
+            <li> <a href="{% url 'index' %}">Inicio </a></li>
+            <li> <a href="/">Sobre </a></li>
+            <li> <a href="/">Cidades </a></li>
+            <li> <a href="/">contatos </a></li>
+        </ul>
+    </nav>
+    <script src="{% static 'js\mobile-navbar.js' %}"></script>
+    <script src="{% static 'js\mobile-navbar.js' %}"></script>

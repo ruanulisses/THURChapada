@@ -1,0 +1,251 @@
+{% extends 'baseAdm.html' %}
+{% load static %}
+
+{% block conteudo %}  
+<style>
+     .img_cidade {
+        margin-top: 20px;
+        width: 100%; /* Mantenha 100% para responsividade */
+        height: 170px; /* Mantenha a proporção da imagem */
+        object-fit: cover; /* Isso ajuda a manter a proporção da imagem */
+        margin: auto;
+
+
+    }
+    .div_elem_city {
+        width: 90%;
+        height: 170px;
+        margin: auto;
+        margin-top: 20px;
+        display: flex;
+        flex-wrap: wrap; /* Permite que os elementos se movam para a próxima linha em telas menores */
+        padding: 20px; /* Adiciona preenchimento ao container */
+        border-radius: 8px; /* Bordas arredondadas */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra para dar profundidade */
+    }
+    .div_elem_city_cidades {
+        background-color: rgb(8, 8, 85);
+    }
+    .elem_info {
+        font-size: 40px; /* Ajuste o tamanho da fonte */
+        display: flex;
+        gap: 20px; /* Reduzido para um espaçamento mais sutil */
+        align-items: center;
+  
+        margin-left: 150px; /* Espaço entre a imagem e as informações */
+        flex: 1; /* Permite que este div ocupe o espaço restante */
+    }
+    .btn {
+        margin: 10px; /* Espaçamento entre os botões */
+    }
+
+    .links{
+        width: 90%;
+        margin: auto;
+        margin-top: 20px;
+        
+    }
+    .links a{
+        width: 200px;
+        height: 100px;
+        padding: 10px 10px;
+        font-size: 20px;
+        border-radius: 20px;
+        color: black;
+        background-color: rgba(117, 117, 117, 0.485);
+    }
+    .btn_aed {
+        position: relative;
+        margin-top: 12px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .btn_aed a {
+        background-color: #eee;
+        padding: 6px 12px;
+        border-radius: 8px;
+        text-decoration: none;
+        color: black;
+        font-weight: 500;
+        transition: background-color 0.2s;
+    }
+
+    .btn_aed a:hover {
+        background-color: #ddd;
+    }
+</style>
+    
+<div class="links" >
+    <a class="btn btn-outline-primary my-2 my-sm-0" href="{% url 'add_hotel' city.id %}">Adicionar Hotel</a>
+    <a class="btn btn-outline-primary my-2 my-sm-0" href="{% url 'add_ponto_turistico' city.id %}">Adicionar ponto turitico</a>
+</div>
+
+<div class="div_elem_city" >
+
+    <div> 
+        {% if city.imagens.all %}
+            <p class="text-center"> <img src="{{ city.imagens.first.imagem.url }}" class="img_cidade"> </p>
+        {% else %} 
+            <p class="text-center"> <img src="{% static 'img/sem_imagem.jpg' %}" class="img_cidade"> </p> 
+        {% endif %}
+    </div>
+    <div class="elem_info">
+        <p><strong>Cidade:</strong> {{ city.nome }}</p>
+        <p><strong>Estado:</strong> {{ city.estado }}</p>
+        <p><strong>País:</strong> {{ city.pais }}</p>
+        <p><strong>População:</strong> {{ city.populacao }}</p>
+        <p><strong>Área:</strong> {{ city.area }}</p>
+        
+    </div>
+ 
+</div>
+<style>
+    .hoteis {
+        width: 90%;
+        margin: 40px auto;
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+    }
+
+    .hoteis h3 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+        font-size: 24px;
+    }
+
+    .hotel {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .elem_hoteis {
+        background-color: #f9f9f9;
+        width: 300px;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        transition: transform 0.2s ease;
+    }
+
+    .elem_hoteis:hover {
+        transform: translateY(-5px);
+    }
+
+    .img_pontos {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .elem_hoteis h5 {
+        font-size: 18px;
+        margin: 10px;
+        color: #2c3e50;
+    }
+
+    .elem_hoteis p {
+        font-size: 14px;
+        margin: 0 10px 5px;
+        color: #555;
+    }
+
+    .btn_aed {
+        display: flex;
+        justify-content: space-around;
+        margin: 15px 10px 10px;
+    }
+
+    .btn_aed a {
+        text-decoration: none;
+        font-size: 14px;
+        padding: 6px 10px;
+        background-color: #007bff;
+        color: white;
+        border-radius: 5px;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn_aed a:hover {
+        background-color: #0056b3;
+    }
+</style>
+<div class="hoteis">
+    <h3>Hotéis em {{ city.nome }}</h3>
+    <div class="hotel">
+        {% for hotel in hoteis %}
+        <div class="elem_hoteis">
+            <div>
+                {% if hotel.imagens.all %}
+                    <img src="{{ hotel.imagens.first.imagem.url }}" class="img_pontos">
+                {% else %}
+                    <img src="{% static 'img/sem_imagem.jpg' %}" class="img_pontos">
+                {% endif %}
+            </div>
+            <h5 class="card-titulo">{{ hotel.nome }}</h5>
+            <p><strong>Endereço:</strong> {{ hotel.endereco }}</p>
+            <p><strong>Descrição:</strong> {{ hotel.descricao }}</p>
+            <p><strong>Telefone:</strong> {{ hotel.telefone }}</p>
+            <p><strong>Estrelas:</strong> {{ hotel.estrelas }}</p>
+            <div class="btn_aed">
+                <a href="{% url 'cidade' city.id %}">Acessar</a>
+                <a href="{% url 'edit_cidade' city.id %}">Editar</a>
+                <a href="#">Excluir</a>
+            </div>
+        </div>
+        {% empty %}
+            <p>Nenhum hotel cadastrado para esta cidade.</p>
+        {% endfor %}
+    </div>
+</div>
+
+
+<div class="Ponto_turitico">
+    
+    <h3>pontos turisticos em {{ city.nome }}</h3>
+    <div class="ponto">
+       {% for pont in ponto_turiticos %}
+        <div class="elem_ponto_turitico" style="box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);" >
+            <div>
+                {% if pont.imagens.all %}
+                    <p class="text-center">
+                        <img src="{{ pont.imagens.first.imagem.url }}" class="img_pontos">
+                    </p>
+                {% else %}
+                    <p class="text-center">
+                        <img src="{% static 'img/sem_imagem.jpg' %}" class="img_pontos">
+                    </p>
+                {% endif %}
+            </div>
+            <h5 class="card-titulo">{{ pont.nome }}</h5>
+            <p><strong>Endereço:</strong> {{ pont.endereco }}</p>
+            <p><strong>Tipo:</strong> {{ pont.tipo }}</p>
+            {% comment %} <p><strong>Descrição:</strong> {{ pont.descricao }}</p> {% endcomment %}
+            <p><strong>horario_funcionamento:</strong> {{ pont.horario_funcionamento }}</p>
+            <p><strong>entrada_gratuita:</strong> {{ pont.entrada_gratuita }}</p>
+            <a class="btn btn-outline-primary my-2 my-sm-0" href="{% url 'edit_ponto_turistico' pont.id %}">Editar ponto turístico</a>
+        </div>
+        {% empty %}
+            <p>Nenhum hotel cadastrado para esta cidade.</p>
+        {% endfor %}
+
+
+    </div>
+</div>
+
+
+<p style="background-color: black ; z-index: 9999;"> 
+    <a href="{% url 'blog' %}" class="btn btn-secondary">Voltar</a>
+    <a href="{% url 'add_imagem' city.id %}" class="btn btn-secondary">Adicionar Imagem</a>
+    <a href="{% url 'add_imagem_slider' %}" class="btn btn-secondary">Adicionar Imagem ao slider</a>
+</p>
+
+{% endblock conteudo %}

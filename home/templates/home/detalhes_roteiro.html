@@ -1,0 +1,192 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block conteudo %}
+<style>
+    .container {
+        max-width: 1000px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+    }
+
+    #map {
+        height: 500px;
+        border-radius: 10px;
+        margin-top: 20px;
+    }
+
+    #distancia {
+        font-weight: bold;
+        margin-top: 10px;
+        color: #333;
+    }
+
+    /* Estilo dos cards de pontos turísticos */
+    .pontos-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 20px;
+        justify-content: center;
+    }
+
+    .ponto-card {
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        overflow: hidden;
+        width: 200px;
+        transition: transform 0.2s ease;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .ponto-card:hover {
+        transform: translateY(-4px);
+    }
+
+    .ponto-card img {
+        width: 100%;
+        height: 120px;
+        object-fit: cover;
+    }
+
+    .ponto-info {
+        padding: 10px;
+        text-align: center;
+    }
+
+    .ponto-info h4 {
+        font-size: 16px;
+        margin: 0 0 5px;
+        color: #333;
+    }
+
+    .ponto-info p {
+        margin: 0;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .leaflet-routing-container {
+        display: none !important;
+    }
+    /* Responsividade */
+    @media (max-width: 768px) {
+        .ponto-card {
+            width: 45%;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .ponto-card {
+            width: 100%;
+        }
+    }
+</style>
+
+<!-- CSS do Leaflet -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css">
+
+<div class="container">
+    <h1>Roteiro de {{ roteiro.usuario.username }}</h1>
+    <p><b>Partida:</b> {{ roteiro.partida }}</p>
+    <p><b>Data de Início:</b> {{ roteiro.data_inicio }}</p>
+    <p><b>Duração:</b> {{ roteiro.dias }} dias</p>
+    <p><b>Experiência:</b> {{ roteiro.experiencia }}</p>
+
+    <h3>Pontos Turísticos Selecionados:</h3>
+    <div class="pontos-container">
+        {% for ponto in roteiro.pontos.all %}
+            <div class="ponto-card">
+                {% if ponto.imagens.all %}
+                    <img src="{{ ponto.imagens.first.imagem.url }}" alt="{{ ponto.nome }}">
+                {% else %}
+                    <img src="{% static 'img/sem_imagem.jpg' %}" alt="Sem imagem">
+                {% endif %}
+                <div class="ponto-info">
+                    <h4>{{ ponto.nome }}</h4>
+                    <p>📍 {{ ponto.latitude }}, {{ ponto.longitude }}</p>
+                </div>
+            </div>
+        {% empty %}
+            <p>Nenhum ponto selecionado.</p>
+        {% endfor %}
+    </div>
+
+    <div id="map"></div>
+    <div id="distancia"></div>
+
+    <a href="{% url 'programar_roteiro' %}" class="btn btn-danger mt-3">Criar novo roteiro</a>
+</div>
+
+<!-- JS do Leaflet -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+
+<script>
+    var map = L.map('map').setView([-12.57, -41.39], 7);
+
+    // Mapa satélite
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles © Esri'
+    }).addTo(map);
+
+    var waypoints = [];
+
+    {% if roteiro.partida %}
+        waypoints.push(L.latLng(0, 0)); // Atualizado via geocodificação
+        var partidaNome = "{{ roteiro.partida|escapejs }}";
+    {% endif %}
+
+    {% for ponto in roteiro.pontos.all %}
+        {% if ponto.latitude and ponto.longitude %}
+            waypoints.push(L.latLng(
+                Number("{{ ponto.latitude }}".replace(',', '.')),
+                Number("{{ ponto.longitude }}".replace(',', '.'))
+            ));
+        {% endif %}
+    {% endfor %}
+
+    function geocodePartida(callback) {
+        if (!partidaNome) { callback(); return; }
+        fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(partidaNome + ', Bahia, Brasil')}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.length > 0) {
+                    waypoints[0] = L.latLng(parseFloat(data[0].lat), parseFloat(data[0].lon));
+                }
+                callback();
+            })
+            .catch(err => { console.error("Erro geocodificação:", err); callback(); });
+    }
+
+    geocodePartida(function() {
+        var control = L.Routing.control({
+            waypoints: waypoints,
+            routeWhileDragging: false,
+            show: false,
+            addWaypoints: false,
+            draggableWaypoints: false,
+            createMarker: function(i, wp) {
+                return L.marker(wp.latLng).bindPopup(i === 0 ? "<b>Partida</b><br>" + partidaNome : "<b>Destino</b>");
+            },
+            router: L.Routing.osrmv1({
+                serviceUrl: 'https://router.project-osrm.org/route/v1',
+                profile: 'driving', // Evita entrar em estradas que não existem
+                language: 'pt-BR'
+            })
+        }).addTo(map);
+
+        control.on('routesfound', function(e) {
+            var distanciaMetros = e.routes[0].summary.totalDistance;
+            var distanciaKm = (distanciaMetros / 1000).toFixed(2);
+            document.getElementById("distancia").innerHTML = "🚗 Distância total: " + distanciaKm + " km";
+        });
+    });
+</script>
+{% endblock conteudo %}

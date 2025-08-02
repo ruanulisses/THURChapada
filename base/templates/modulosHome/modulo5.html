@@ -1,0 +1,160 @@
+
+{% load static %}
+<!-- =================================== CIDADES E VILAS ======================================================= -->
+
+<style>
+  .container3 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 50px;
+    margin: 100px auto 0;
+    width: 90%;
+  }
+
+  .cidade {
+    width: 400px;
+    height: 400px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+    position: relative;
+  }
+
+  .cidade img {
+    width: 100%;
+    border-radius: 20px;
+    object-fit: cover;
+    filter: brightness(80%);
+  }
+
+  .nome_cidade {
+    position: absolute;
+    bottom: 20px;
+    font-size: 50px;
+    font-weight: bold;
+    color: white;
+    z-index: 2;
+    text-shadow: 1px 1px 3px black;
+  }
+
+  .slide2 {
+    display: none;
+  }
+
+  .slide2.active {
+    display: block;
+  }
+
+  .titulo_cidades {
+    font-size: 80px;
+    margin-top: 120px;
+    text-align: center;
+    font-family: 'Yellowtail', cursive;
+    color: #333;
+  }
+
+  .hidden-city {
+    display: none;
+  }
+
+  .flex-visible {
+    display: flex !important;
+  }
+  .ver_maisCidades{
+    display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      font-weight: bold;
+      background-color: #01992f;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.8s ease;
+  }
+  .ver_menosCidades{
+    display: none;
+      margin: 20px auto;
+      padding: 10px 20px;
+      font-weight: bold;
+      background-color: #01992f;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.8s ease;
+  }
+</style>
+
+<h1 class="titulo_cidades">Cidades e Vilas</h1>
+
+<div class="container3">
+  {% for city in my_posts %}
+  <a class="cidade {% if forloop.counter > 6 %}hidden-city{% endif %}" href="{% url 'acessar_city' city.id %}">
+    {% if city.imagens.all %}
+    <div class="slides_2" id="slider-{{ city.id }}">
+      {% for imagem in city.imagens.all %}
+      <div class="slide2 {% if forloop.first %}active{% endif %}">
+        <img src="{{ imagem.imagem.url }}" alt="Imagem {{ forloop.counter }}">
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <img src="{% static 'img/sem_imagem.jpg' %}" alt="Sem imagem">
+    {% endif %}
+    <h2 class="nome_cidade">{{ city.nome }}</h2>
+  </a>
+  {% endfor %}
+
+  <div style="text-align: center; margin-top: 30px;">
+    <button id="verMaisBtn" class="ver_maisCidades">
+      Ver mais cidades
+    </button>
+
+    <button id="verMenosBtn" class="ver_menosCidades">
+      Ver menos cidades
+    </button>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Slider automático
+    const sliders = document.querySelectorAll('.slides_2');
+    sliders.forEach(slider => {
+      const slides = slider.querySelectorAll('.slide2');
+      let currentIndex = 0;
+      if (slides.length <= 1) return;
+      setInterval(() => {
+        slides[currentIndex].classList.remove('active');
+        currentIndex = (currentIndex + 1) % slides.length;
+        slides[currentIndex].classList.add('active');
+      }, 3000);
+    });
+
+    // Ver mais / Ver menos com alinhamento correto
+    const verMaisBtn = document.getElementById('verMaisBtn');
+    const verMenosBtn = document.getElementById('verMenosBtn');
+    const hiddenCities = document.querySelectorAll('.hidden-city');
+
+    verMaisBtn.addEventListener('click', () => {
+      hiddenCities.forEach(city => city.classList.add('flex-visible'));
+      verMaisBtn.style.display = 'none';
+      verMenosBtn.style.display = 'inline-block';
+    });
+
+    verMenosBtn.addEventListener('click', () => {
+      hiddenCities.forEach(city => city.classList.remove('flex-visible'));
+      verMaisBtn.style.display = 'inline-block';
+      verMenosBtn.style.display = 'none';
+    });
+  });
+</script>
+<!-- =================================== FINAL DA CIDADES E VILAS ======================================================= -->

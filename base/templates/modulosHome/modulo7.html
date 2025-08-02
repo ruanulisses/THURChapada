@@ -1,0 +1,99 @@
+{% load static %}
+
+
+<!-- ======================================== COMEÇO DO CONTATO ========================================= -->
+
+<style>
+  .contato-wrapper {
+    max-width: 600px;
+    margin: 100px auto;
+    padding: 30px;
+    background-color: #f4f8f5;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+}
+
+.contato-titulo {
+    font-size: 2rem;
+    color: #2c4c3b;
+    margin-bottom: 10px;
+}
+
+.contato-subtitulo {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.form-contato {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #3c3c3c;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: #fff;
+    transition: border 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #3ca37c;
+    outline: none;
+}
+
+.btn-enviar {
+    background-color: #3ca37c;
+    color: white;
+    padding: 12px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-enviar:hover {
+    background-color: #2d8061;
+}
+</style>
+
+
+<div class="contato-wrapper">
+    <h1 class="contato-titulo">Entre em Contato</h1>
+    <p class="contato-subtitulo">Tem alguma dúvida ou sugestão? Envie uma mensagem para nós!</p>
+    <form class="form-contato" action="#" method="post">
+        <div class="form-group">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+        </div>
+        <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required>
+        </div>
+        <div class="form-group">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Digite aqui sua mensagem..." required></textarea>
+        </div>
+        <button type="submit" class="btn-enviar">Enviar Mensagem</button>
+    </form>
+</div>

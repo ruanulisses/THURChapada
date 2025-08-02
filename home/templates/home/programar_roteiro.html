@@ -1,0 +1,269 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block conteudo %}
+<style>
+    form {
+        background: white;
+        padding: 20px;
+        max-width: 700px;
+        margin: auto;
+        border-radius: 10px;
+        box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+    }
+    label, .checkbox-label {
+        display: block;
+        margin-top: 10px;
+        font-weight: bold;
+    }
+    input, select, button {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+    }
+    button {
+        background: #e53935;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 15px;
+    }
+    button:hover {
+        background: #c62828;
+    }
+    #resultado {
+        max-width: 700px;
+        margin: 20px auto;
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+    }
+    #map {
+        height: 400px;
+        border-radius: 10px;
+        margin-top: 15px;
+    }
+
+    /* Scroll em 2 linhas */
+    .pontos-scroll {
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(2, 1fr);
+        gap: 15px;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        scroll-snap-type: x mandatory;
+        font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .ponto-card {
+        display: flex;
+        flex-direction: column;
+        width: 200px;
+        border: 2px solid transparent;
+        border-radius: 10px;
+        overflow: hidden;
+        background: white;
+        box-shadow: 0px 2px 8px rgba(0,0,0,0.08);
+        cursor: pointer;
+        transition: transform 0.2s, border 0.2s;
+        scroll-snap-align: start;
+        position: relative;
+    }
+
+    .ponto-card:hover {
+        transform: scale(1.03);
+        border: 2px solid #d32f2f;
+    }
+
+    .ponto-card input {
+        display: none;
+    }
+
+    .ponto-img {
+        width: 100%;
+        height: 150px;
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+        position: relative;
+        transition: filter 0.3s ease;
+    }
+
+    /* Selecionado */
+    .ponto-card input:checked ~ .ponto-img {
+        filter: brightness(0.6);
+    }
+
+    .ponto-card input:checked ~ .ponto-img::after {
+        content: "Selecionada";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(0,0,0,0.6);
+        color: white;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .ponto-info {
+        padding: 10px;
+    }
+
+    .ponto-info h4 {
+        font-size: 15px;
+        margin: 0 0 4px;
+        color: #333;
+        font-weight: 600;
+    }
+
+    .ponto-info p {
+        font-size: 12px;
+        color: #666;
+        margin: 0;
+    }
+
+    /* Scrollbar */
+    .pontos-scroll::-webkit-scrollbar {
+        height: 8px;
+    }
+    .pontos-scroll::-webkit-scrollbar-thumb {
+        background: #d32f2f;
+        border-radius: 4px;
+    }
+    .pontos-scroll::-webkit-scrollbar-track {
+        background: #f1f1f1;
+    }
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css">
+
+<h1>Monte seu Roteiro</h1>
+
+<div style="text-align: right;margin-top: 100px;">
+    <a href="{% url 'meus_roteiros' %}" 
+       style="background: #4CAF50; color: white; padding: 8px 12px; border-radius: 6px; text-decoration: none;">
+       📅 Meus Roteiros
+    </a>
+</div>
+
+<form id="formRoteiro" method="POST">
+    {% csrf_token %}
+    <label>Local de Partida:</label>
+    <input type="text" name="partida" placeholder="Ex: Lençóis" required>
+
+    <label>Data de Início:</label>
+    <input type="date" name="data_inicio" required>
+
+    <label>Número de Dias:</label>
+    <input type="number" name="dias" min="1" value="3" required>
+
+    <label>Tipo de Experiência:</label>
+    <select name="experiencia" required>
+        <option value="Aventura">Aventura</option>
+        <option value="Família">Família</option>
+        <option value="Cultural">Cultural</option>
+        <option value="Ecológica">Ecológica</option>
+    </select>
+
+    <label>Escolha os Pontos Turísticos que quer visitar:</label>
+    <div class="pontos-scroll">
+        {% for ponto in pontos %}
+            <label class="ponto-card">
+                <input type="checkbox" name="pontos_selecionados" value="{{ ponto.id }}">
+                <div class="ponto-img">
+                    {% if ponto.imagens.all %}
+                        <img width="100%" height="150px" src="{{ ponto.imagens.first.imagem.url }}">
+                    {% else %}
+                        <img src="{% static 'img/sem_imagem.jpg' %}">
+                    {% endif %}
+                </div>
+                <div class="ponto-info">
+                    <h4>{{ ponto.nome }}</h4>
+                    <p>{{ ponto.descricao|truncatechars:60 }}</p>
+                </div>
+            </label>
+        {% endfor %}
+    </div>
+
+    <button type="submit">Salvar e Gerar Roteiro</button>
+</form>
+
+<div id="resultado" style="display:none;">
+    <h2>Pré-visualização do seu Roteiro</h2>
+    <div id="detalhes"></div>   
+    <div id="map"></div>
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+<script>
+    const pontosDoBanco = {
+        {% for ponto in pontos %}
+            "{{ ponto.id }}": {
+                nome: "{{ ponto.nome|escapejs }}",
+                coords: [{{ ponto.latitude|default:"0" }}, {{ ponto.longitude|default:"0" }}]
+            }{% if not forloop.last %},{% endif %}
+        {% endfor %}
+    };
+
+    function distribuirPontosPorDias(pontos, numDias) {
+        let resultado = {};
+        let indice = 0;
+        for (let dia = 1; dia <= numDias; dia++) {
+            resultado[`Dia ${dia}`] = [];
+            let limitePorDia = Math.ceil(pontos.length / numDias);
+            for (let i = 0; i < limitePorDia && indice < pontos.length; i++) {
+                resultado[`Dia ${dia}`].push(pontos[indice]);
+                indice++;
+            }
+        }
+        return resultado;
+    }
+
+    document.getElementById("formRoteiro").addEventListener("submit", function(e) {
+        let selecionados = Array.from(this.querySelectorAll('input[name="pontos_selecionados"]:checked'))
+            .map(cb => cb.value);
+
+        if (selecionados.length === 0) {
+            alert("Por favor, escolha pelo menos um ponto turístico.");
+            return;
+        }
+
+        let partida = this.partida.value;
+        let dias = parseInt(this.dias.value);
+
+        let sugestoes = selecionados.map(id => pontosDoBanco[id]);
+        let roteiroDias = distribuirPontosPorDias(sugestoes, dias);
+
+        let detalhesHTML = `<p>Saindo de <b>${partida}</b> por <b>${dias} dias</b></p>`;
+        for (let dia in roteiroDias) {
+            detalhesHTML += `<h4>${dia}</h4><ul>`;
+            roteiroDias[dia].forEach(p => detalhesHTML += `<li>${p.nome}</li>`);
+            detalhesHTML += `</ul>`;
+        }
+
+        document.getElementById("resultado").style.display = "block";
+        document.getElementById("detalhes").innerHTML = detalhesHTML;
+
+        let map = L.map('map').setView([-12.57, -41.39], 8);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: 'Map data © OpenStreetMap contributors'
+        }).addTo(map);
+
+        L.Routing.control({
+            waypoints: sugestoes.map(p => L.latLng(p.coords[0], p.coords[1])),
+            routeWhileDragging: false
+        }).addTo(map);
+
+        // Aqui NÃO tem preventDefault — o Django vai salvar normalmente
+    });
+</script>
+
+{% endblock conteudo %}

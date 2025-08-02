@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Postagem{% endblock title %}
+
+{% block titulo %}Editar Postagem {{post.id}}{% endblock titulo %}
+
+{% block conteudo %}
+<style>
+    form {
+        background-color: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        max-width: 500px;
+        margin: 40px auto;
+    }
+
+    h1 {
+        text-align: center;
+        color: #333;
+    }
+
+    label {
+        font-weight: bold;
+        margin-bottom: 5px;
+        display: block;
+        color: #555;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+    textarea {
+        resize: none; /* Desabilita o redimensionamento */
+    }
+
+    input[type="file"] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+    input[type="submit"] {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background-color 0.3s;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #0056b3;
+    }
+</style>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+   
+    <p><label for="nome">Nome da Cidade:</label></p>
+    <p><input type="text" id="nome" name="nome" value="{{city.nome}}" required></p>
+    
+    <p><label for="estado">Estado:</label></p>
+    <p><input type="text" id="estado" name="estado" value="{{city.estado}}" required></p>
+    
+    <p><label for="pais">País:</label></p>
+    <p><input type="text" id="pais" name="pais" value="{{city.pais}}" required></p>
+    
+    <p><label for="populacao">População:</label></p>
+    <p><input type="text" id="populacao" name="populacao" value="{{city.populacao}}" required></p>
+    
+    <p><label for="area">Área (km²):</label></p>
+    <p><input type="text" id="area" name="area" value="{{city.area}}" required></p>
+    
+    <p><label for="descricao">Descrição:</label></p>
+    <p><textarea id="descricao" name="descricao" rows="20" cols="40"> {{city.descricao}}</textarea></p>
+    
+    <p><label for="imagens">Imagens da Cidade:</label></p>
+    <p><input type="file" id="imagens" name="imagens" accept="image/*" multiple ></p>
+    
+
+    <p>
+        <input class="btn btn-primary" type="submit">
+        <a href="{% url 'blog' %}">
+            <input class="btn btn-secondary" type="button" value="Voltar"> 
+        </a>      
+    </p>
+</form>
+{% endblock conteudo %}

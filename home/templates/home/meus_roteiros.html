@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block conteudo %}
+<style>
+    .roteiros-container {
+        max-width: 1000px;
+        margin: auto;
+        padding: 20px;
+    }
+    .roteiro-card {
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+        margin-bottom: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .roteiro-info h3 {
+        margin: 0;
+        color: #e53935;
+    }
+    .roteiro-info p {
+        margin: 3px 0;
+        color: #555;
+    }
+    .btn-ver {
+        background: #4CAF50;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 6px;
+        text-decoration: none;
+    }
+    .btn-ver:hover {
+        background: #388E3C;
+    }
+</style>
+
+<div class="roteiros-container">
+    <h1>Meus Roteiros</h1>
+
+    {% for roteiro in roteiros %}
+        <div class="roteiro-card">
+            <div class="roteiro-info">
+                <h3>{{ roteiro.partida }} - {{ roteiro.data_inicio|date:"d/m/Y" }}</h3>
+                <p><b>Dias:</b> {{ roteiro.dias }} | <b>Experiência:</b> {{ roteiro.experiencia }}</p>
+            </div>
+            <a href="{% url 'detalhar_roteiro' roteiro.id %}" class="btn-ver">Ver Detalhes</a>
+        </div>
+    {% empty %}
+        <p>Você ainda não criou nenhum roteiro.</p>
+    {% endfor %}
+</div>
+{% endblock conteudo %}

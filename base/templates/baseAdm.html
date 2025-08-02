@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="pt-br">
+
+<head>
+    {% include 'modulosADM\head.html' %}
+    <title>{% block title %}{% endblock title %}</title>
+</head>
+
+<body>
+
+    {% include 'modulosADM\nav.html' %}
+    
+
+        {% comment %} {% include "modulos/mensagens.html" %} {% endcomment %}
+
+        {% block conteudo %}{% endblock conteudo %}
+  
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+
+</body>
+</html>
